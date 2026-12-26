@@ -3,16 +3,27 @@ class Solution {
         if (dividend == Integer.MIN_VALUE && divisor == -1) {
             return Integer.MAX_VALUE;
         }
-        boolean negative = (dividend < 0) ^ (divisor < 0);
-        long a = Math.abs((long) dividend);
-        long b = Math.abs((long) divisor);
-        long result = 0;
-        for (int shift = 31; shift >= 0; shift--) {
-            if ((a >> shift) >= b) {
-                a -= (b << shift);
-                result += (1L << shift);
+
+        boolean isNegative = (dividend < 0) ^ (divisor < 0);
+
+        int a = dividend > 0 ? -dividend : dividend;
+        int b = divisor > 0 ? -divisor : divisor;
+
+        int quotient = 0;
+
+        while (a <= b) {
+            int value = b;
+            int powerOfTwo = -1;
+
+            while (value >= -1073741824 && a <= value + value) {
+                value += value;
+                powerOfTwo += powerOfTwo;
             }
+
+            a -= value;
+            quotient += powerOfTwo;
         }
-        return negative ? (int) -result : (int) result;
+
+        return isNegative ? quotient : -quotient;
     }
 }
