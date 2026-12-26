@@ -4,31 +4,32 @@ class Solution {
         if (n <= 2) {
             return n;
         }
-        int[] left = new int[n];
-        int[] right = new int[n];
-        left[0] = 1;
+
+        int[] pref = new int[n];
+        int[] suff = new int[n];
+
+        pref[0] = 1;
+        int ans = 1;
         for (int i = 1; i < n; i++) {
-            left[i] = nums[i] >= nums[i - 1] ? left[i - 1] + 1 : 1;
+            pref[i] = (nums[i] >= nums[i - 1]) ? pref[i - 1] + 1 : 1;
+            ans = Math.max(ans, pref[i]);
         }
-        right[n - 1] = 1;
+
+        suff[n - 1] = 1;
         for (int i = n - 2; i >= 0; i--) {
-            right[i] = nums[i] <= nums[i + 1] ? right[i + 1] + 1 : 1;
+            suff[i] = (nums[i] <= nums[i + 1]) ? suff[i + 1] + 1 : 1;
         }
-        int ans = 0;
-        for (int len : left) {
-            ans = Math.max(ans, len);
-        }
-        for (int i = 0; i < n; i++) {
-            if (i > 0) {
-                ans = Math.max(ans, left[i - 1] + 1);
-            }
-            if (i + 1 < n) {
-                ans = Math.max(ans, right[i + 1] + 1);
-            }
-            if (i > 0 && i + 1 < n && nums[i - 1] <= nums[i + 1]) {
-                ans = Math.max(ans, left[i - 1] + 1 + right[i + 1]);
+
+        ans = Math.max(ans, 1 + suff[1]);
+        ans = Math.max(ans, pref[n - 2] + 1);
+
+        for (int i = 1; i < n - 1; i++) {
+            ans = Math.max(ans, Math.max(pref[i - 1] + 1, 1 + suff[i + 1]));
+            if (nums[i - 1] <= nums[i + 1]) {
+                ans = Math.max(ans, pref[i - 1] + 1 + suff[i + 1]);
             }
         }
+
         return ans;
     }
 }
