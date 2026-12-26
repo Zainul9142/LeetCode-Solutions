@@ -1,24 +1,27 @@
 class Solution {
     public boolean isValidSudoku(char[][] board) {
-        int[] rows = new int[9];
-        int[] cols = new int[9];
-        int[] boxes = new int[9];
+        boolean[][] rows = new boolean[9][9];
+        boolean[][] cols = new boolean[9][9];
+        boolean[][] boxes = new boolean[9][9];
+
         for (int r = 0; r < 9; r++) {
             for (int c = 0; c < 9; c++) {
-                char ch = board[r][c];
-                if (ch == '.') {
+                if (board[r][c] == '.') {
                     continue;
                 }
-                int bit = 1 << (ch - '1');
-                int b = (r / 3) * 3 + (c / 3);
-                if ((rows[r] & bit) != 0 || (cols[c] & bit) != 0 || (boxes[b] & bit) != 0) {
+                int num = board[r][c] - '1';
+                int boxIndex = (r / 3) * 3 + (c / 3);
+
+                if (rows[r][num] || cols[c][num] || boxes[boxIndex][num]) {
                     return false;
                 }
-                rows[r] |= bit;
-                cols[c] |= bit;
-                boxes[b] |= bit;
+
+                rows[r][num] = true;
+                cols[c][num] = true;
+                boxes[boxIndex][num] = true;
             }
         }
+
         return true;
     }
 }
