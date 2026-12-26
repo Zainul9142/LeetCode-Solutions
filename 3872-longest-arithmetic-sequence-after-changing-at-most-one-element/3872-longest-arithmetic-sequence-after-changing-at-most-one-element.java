@@ -3,7 +3,7 @@ class Solution {
         int n = nums.length;
         int[] left = new int[n];
         int[] right = new int[n];
-
+        
         left[0] = 1;
         left[1] = 2;
         for (int i = 2; i < n; i++) {
@@ -13,7 +13,7 @@ class Solution {
                 left[i] = 2;
             }
         }
-
+        
         right[n - 1] = 1;
         right[n - 2] = 2;
         for (int i = n - 3; i >= 0; i--) {
@@ -23,40 +23,31 @@ class Solution {
                 right[i] = 2;
             }
         }
-
-        int ans = 0;
-        for (int len : left) {
-            ans = Math.max(ans, len);
-        }
-
+        
+        int ans = 3;
         for (int i = 0; i < n; i++) {
             if (i > 0) {
                 ans = Math.max(ans, left[i - 1] + 1);
             }
-            if (i + 1 < n) {
+            if (i < n - 1) {
                 ans = Math.max(ans, right[i + 1] + 1);
             }
-            if (i >= 2 && i + 1 < n) {
-                long d = (long) nums[i - 1] - nums[i - 2];
-                if (nums[i + 1] == nums[i - 1] + 2 * d) {
-                    if (i + 2 < n && (long) nums[i + 2] - nums[i + 1] == d) {
-                        ans = Math.max(ans, left[i - 1] + 1 + right[i + 1]);
-                    } else {
-                        ans = Math.max(ans, left[i - 1] + 2);
+            if (i > 0 && i < n - 1) {
+                int diff = nums[i + 1] - nums[i - 1];
+                if (diff % 2 == 0) {
+                    int d = diff / 2;
+                    int cur = 3;
+                    if (i >= 2 && nums[i - 1] - nums[i - 2] == d) {
+                        cur += left[i - 1] - 1;
                     }
-                }
-            }
-            if (i >= 1 && i + 2 < n) {
-                long d = (long) nums[i + 2] - nums[i + 1];
-                if (nums[i - 1] == nums[i + 1] - 2 * d) {
-                    if (i >= 2 && (long) nums[i - 1] - nums[i - 2] == d) {
-                        ans = Math.max(ans, left[i - 1] + 1 + right[i + 1]);
-                    } else {
-                        ans = Math.max(ans, 2 + right[i + 1]);
+                    if (i <= n - 3 && nums[i + 2] - nums[i + 1] == d) {
+                        cur += right[i + 1] - 1;
                     }
+                    ans = Math.max(ans, cur);
                 }
             }
         }
+        
         return ans;
     }
 }
