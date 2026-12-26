@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 class Solution {
     public long minimumCost(int[] nums, int[] cost, int k) {
         int n = nums.length;
@@ -9,20 +7,22 @@ class Solution {
             prefNums[i + 1] = prefNums[i] + nums[i];
             prefCost[i + 1] = prefCost[i] + cost[i];
         }
-        long totalCost = prefCost[n];
+
         long[] dp = new long[n + 1];
-        Arrays.fill(dp, Long.MAX_VALUE / 2);
+        java.util.Arrays.fill(dp, Long.MAX_VALUE);
         dp[0] = 0;
+
         for (int r = 1; r <= n; r++) {
             for (int l = 0; l < r; l++) {
-                long cand = dp[l]
-                        + prefNums[r] * (prefCost[r] - prefCost[l])
-                        + (long) k * (totalCost - prefCost[l]);
-                if (cand < dp[r]) {
-                    dp[r] = cand;
+                long currentCost = dp[l] 
+                    + prefNums[r] * (prefCost[r] - prefCost[l]) 
+                    + (long) k * (prefCost[n] - prefCost[l]);
+                if (currentCost < dp[r]) {
+                    dp[r] = currentCost;
                 }
             }
         }
+
         return dp[n];
     }
 }
