@@ -1,18 +1,17 @@
-import java.util.ArrayList;
-import java.util.List;
-
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        boolean[] on = new boolean[101];
+        boolean[] isOn = new boolean[101];
         for (int bulb : bulbs) {
-            on[bulb] = !on[bulb];
+            isOn[bulb] = !isOn[bulb];
         }
+        
         List<Integer> result = new ArrayList<>();
         for (int i = 1; i <= 100; i++) {
-            if (on[i]) {
+            if (isOn[i]) {
                 result.add(i);
             }
         }
+        
         return result;
     }
 }
